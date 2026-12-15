@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>KAYA GAME | Oyun Dünyana Hoş Geldin</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+:root{--bg:#080b16;--panel:#10172a;--panel2:#151e35;--line:rgba(117,151,255,.18);--cyan:#35e7ff;--purple:#a879ff;--white:#f5f7ff;--muted:#a6b0ca}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% 5%,rgba(80,48,160,.22),transparent 34%),radial-gradient(ellipse at 8% 28%,rgba(0,180,220,.12),transparent 30%),var(--bg);color:var(--white);font-family:'Rajdhani',Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:800 22px Orbitron,sans-serif;letter-spacing:2px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:28px;color:var(--muted);font-size:18px;font-weight:700}nav a:hover{color:var(--cyan)}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:34px;align-items:center;padding:58px 0 52px;min-height:500px;position:relative;isolation:isolate}
+.hero-copy{position:relative;z-index:5;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font:600 12px Orbitron,sans-serif;letter-spacing:2px;border:1px solid rgba(53,231,255,.3);padding:9px 13px;border-radius:30px;background:rgba(53,231,255,.06)}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+h1{font:800 clamp(43px,6vw,76px)/.98 Orbitron,sans-serif;letter-spacing:-2px;margin:24px 0 18px;overflow-wrap:anywhere}
+h1 span{display:block;color:var(--cyan);text-shadow:0 0 24px rgba(53,231,255,.35)}
+.hero-copy p{font-size:21px;line-height:1.45;color:var(--muted);max-width:520px;margin:0 0 27px}
+.primary{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border-radius:10px;background:linear-gradient(100deg,var(--cyan),#8a9cff);color:#07101b;font-weight:800;font-size:19px;box-shadow:0 8px 30px rgba(53,231,255,.2);transition:.2s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(53,231,255,.32)}
+.hero-visual{height:410px;min-width:0;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.glow{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(95,65,190,.36),rgba(30,175,220,.12) 42%,transparent 70%);filter:blur(12px)}
+.ring{position:absolute;width:78%;aspect-ratio:1;border:1px solid rgba(53,231,255,.22);border-radius:50%;transform:rotate(-22deg) scaleY(.34);box-shadow:0 0 28px rgba(53,231,255,.1)}
+.samurai-stage{width:min(100%,440px);height:410px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.samurai-art{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 18px 32px rgba(0,0,0,.55))}
+.samurai-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:rgba(255,255,255,.8);font:700 16px Orbitron,sans-serif;letter-spacing:2px}
+.samurai-fallback .mask{font-size:130px;filter:drop-shadow(0 0 24px rgba(53,231,255,.45))}
+.visual-tag{position:absolute;bottom:15px;right:0;border:1px solid var(--line);background:rgba(9,14,29,.8);padding:9px 14px;border-radius:8px;color:var(--cyan);font:600 11px Orbitron,sans-serif;letter-spacing:1px;z-index:2}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:24px 0 20px}
+.section-head h2{font:700 clamp(22px,3vw,30px) Orbitron,sans-serif;margin:0}
+.section-head p{color:var(--muted);font-size:17px;margin:0}
+.category-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.category-btn{border:1px solid var(--line);background:rgba(16,23,42,.9);color:var(--muted);padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s}
+.category-btn:hover,.category-btn.active{color:#07101b;background:var(--cyan);border-color:var(--cyan);box-shadow:0 5px 20px rgba(53,231,255,.16)}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;padding-bottom:70px}
+.game-card[hidden]{display:none!important}
+.game-card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,.85fr) 1.15fr;gap:22px;align-items:center;min-height:250px;padding:18px;border-color:rgba(53,231,255,.55);background:linear-gradient(110deg,rgba(18,39,67,.98),rgba(12,18,34,.98));box-shadow:0 12px 38px rgba(0,0,0,.22)}
+.featured-cover{width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid rgba(53,231,255,.2);background:#10172a}
+.featured-info .game-icon{margin-bottom:10px}.featured-info h3{font-size:clamp(20px,3vw,28px)}
+.featured-label{display:inline-block;color:var(--cyan);font:700 11px Orbitron,sans-serif;letter-spacing:1.5px;margin-bottom:9px}
+.featured-info .play{display:inline-block;margin-top:4px}
+.game-card{background:linear-gradient(145deg,rgba(22,32,57,.95),rgba(12,18,34,.96));border:1px solid var(--line);border-radius:16px;padding:20px;min-height:180px;position:relative;overflow:hidden;transition:.22s}
+.game-card:hover{transform:translateY(-5px);border-color:rgba(53,231,255,.55);box-shadow:0 14px 35px rgba(0,0,0,.25)}
+.game-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:rgba(53,231,255,.1);font-size:25px;margin-bottom:15px}
+.game-card h3{font:700 18px Orbitron,sans-serif;margin:0 0 8px}
+.game-card p{color:var(--muted);font-size:16px;margin:0 0 17px}
+.play{border:1px solid rgba(53,231,255,.35);background:rgba(53,231,255,.08);color:var(--cyan);border-radius:8px;padding:8px 15px;font-weight:700;font-size:16px}
+.play:hover{background:rgba(53,231,255,.17)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:#7885a4;text-align:center;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(2,5,14,.86);backdrop-filter:blur(10px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#0e1629;border:1px solid rgba(53,231,255,.35);border-radius:18px;padding:22px;box-shadow:0 25px 80px #000}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.modal-top h2{font:700 20px Orbitron,sans-serif;margin:0}
+.close{border:1px solid var(--line);background:#18233c;color:white;border-radius:8px;padding:6px 12px;font-size:20px}
+.game-area{text-align:center;min-height:230px}
+.game-area button{border:1px solid rgba(53,231,255,.35);background:#172541;color:var(--cyan);border-radius:8px;padding:9px 14px;font-weight:700;margin:5px}
+.status{color:var(--cyan);font-size:20px;font-weight:700;margin:10px}
+.board{display:grid;gap:7px;justify-content:center;margin:15px auto}
+.memory-board{grid-template-columns:repeat(4,64px)}
+.memory-tile{height:64px;width:64px;font-size:25px}
+.ttt-board{grid-template-columns:repeat(3,82px)}
+.ttt-cell{width:82px;height:82px;font-size:34px}
+canvas{background:#080e1c;border:1px solid var(--line);border-radius:10px;max-width:100%;touch-action:manipulation}
+input[type=number]{background:#080e1c;color:white;border:1px solid var(--line);border-radius:8px;padding:10px;width:100px;font-size:20px}
+@media(max-width:760px){.game-card.featured{grid-template-columns:1fr;gap:14px}.featured-cover{height:190px}.hero{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:12px;padding:42px 0 35px;min-height:410px}.hero-visual,.samurai-stage{height:330px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:15px}}
+@media(max-width:560px){.category-bar{gap:7px}.category-btn{padding:8px 11px;font-size:13px}.game-card.featured{grid-column:1/-1}.featured-cover{height:170px}.wrap{width:min(100% - 28px,440px)}header{height:66px}.logo{font-size:18px}nav{font-size:15px;gap:12px}.hero{grid-template-columns:minmax(0,1fr);gap:0;padding:38px 0 25px;min-height:unset}.hero-copy{z-index:5}.hero-copy p{font-size:19px}.hero-visual{height:300px;margin-top:4px}.samurai-stage{height:300px;width:min(100%,340px)}h1{font-size:clamp(42px,12vw,62px)}.section-head{display:block}.section-head p{margin-top:8px}.games{grid-template-columns:1fr 1fr;gap:10px}.game-card{padding:14px;min-height:175px}.game-card h3{font-size:15px}.game-card p{font-size:14px}.memory-board{grid-template-columns:repeat(4,56px)}.memory-tile{height:56px;width:56px}.ttt-board{grid-template-columns:repeat(3,72px)}.ttt-cell{height:72px;width:72px}}
+@media(max-width:360px){nav{gap:8px}.games{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">KAYA<span>GAME</span></a>
+  <nav><a href="#oyunlar">Oyunlar</a><a href="#hakkinda">Hakkında</a></nav>
+</header>
+<main>
+<section class="hero" id="hakkinda">
+  <div class="hero-copy">
+    <div class="eyebrow"><i class="dot"></i> KAYA PRODUCTION SUNAR</div>
+    <h1>OYUNUN <span>MERKEZİ.</span></h1>
+    <p>Hazır mısın? Reflekslerini sına, zekânı konuştur ve kendi rekorunu kır. KAYA GAME dünyasında eğlence seni bekliyor!</p>
+    <a class="primary" href="#oyunlar">OYUNLARI KEŞFET&nbsp; →</a>
+  </div>
+  <div class="hero-visual" aria-label="Samuray görseli">
+    <div class="glow"></div><div class="ring"></div>
+    <div class="samurai-stage">
+      <img class="samurai-art" src="samurai.png" alt="Samuray karakteri" onerror="this.style.display='none';document.querySelector('.samurai-fallback').style.display='flex'">
+      <div class="samurai-fallback"><div class="mask">武</div><div>KAYA WARRIOR</div></div>
+    </div>
+    <div class="visual-tag">PLAY • CREATE • REPEAT</div>
+  </div>
+</section>
+<section id="oyunlar">
+  <div class="section-head"><div><h2>OYUN KATEGORİLERİ</h2><p>Tarzını seç, istediğin oyuna hemen başla.</p></div></div>
+  <div class="category-bar" role="group" aria-label="Oyun kategorileri">
+    <button class="category-btn active" type="button" data-filter="all">TÜMÜ</button>
+    <button class="category-btn" type="button" data-filter="simulation">SİMÜLASYON</button>
+    <button class="category-btn" type="button" data-filter="puzzle">ZEKA</button>
+    <button class="category-btn" type="button" data-filter="arcade">ARCADE</button>
+    <button class="category-btn" type="button" data-filter="skill">REFLEKS</button>
+  </div>
+  <div class="games" id="gameGrid">
+    <article class="game-card featured" data-category="simulation">
+      <img class="featured-cover" src="insaat-krali/src/assets/images/insaat_krali_app_icon_1797355563734.jpg" alt="İnşaat Kralı şehir kurma oyunu kapağı" onerror="this.onerror=null;this.src='insaat-krali/pwa-512x512.png'">
+      <div class="featured-info"><span class="featured-label">KAYA GAME ÖZEL • ÖNE ÇIKAN OYUN</span><div class="game-icon">🏗️</div><h3>İNŞAAT KRALI</h3><p>Kendi şehrini kur, arsalar geliştir, projelerini yönet ve küçük bir girişimden dev bir inşaat imparatorluğuna yüksel!</p><a class="play" href="insaat-krali/">OYUNA BAŞLA →</a></div>
+    </article>
+    <article class="game-card" data-category="arcade"><div class="game-icon">🐍</div><h3>YILAN</h3><p>Yemleri topla, büyü ve duvarlara çarpma.</p><button class="play" onclick="openGame('snake')">OYNA →</button></article>
+    <article class="game-card" data-category="puzzle"><div class="game-icon">🧠</div><h3>HAFIZA</h3><p>Eşleşen kartları bul ve hafızanı test et.</p><button class="play" onclick="openGame('memory')">OYNA →</button></article>
+    <article class="game-card" data-category="puzzle"><div class="game-icon">⭕</div><h3>XOX</h3><p>Bilgisayara karşı üç taşı yan yana getir.</p><button class="play" onclick="openGame('ttt')">OYNA →</button></article>
+    <article class="game-card" data-category="skill"><div class="game-icon">⚡</div><h3>REFLEKS</h3><p>Yeşil ışığı görür görmez ekrana dokun.</p><button class="play" onclick="openGame('reaction')">OYNA →</button></article>
+    <article class="game-card" data-category="arcade"><div class="game-icon">🧱</div><h3>BRICK BREAKER</h3><p>Topu sektir, tuğlaları kır ve düşürme.</p><button class="play" onclick="openGame('breakout')">OYNA →</button></article>
+    <article class="game-card" data-category="puzzle"><div class="game-icon">🔢</div><h3>MATEMATİK</h3><p>Süre bitmeden işlemlerin doğru cevabını bul.</p><button class="play" onclick="openGame('math')">OYNA →</button></article>
+  </div>
+</section>
+</main>
+<footer>© 2026 KAYA PRODUCTION · Tüm hakları saklıdır.</footer>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeGame()">
+ <div class="modal-box"><div class="modal-top"><h2 id="gameTitle">OYUN</h2><button class="close" onclick="closeGame()">✕</button></div><div class="game-area" id="gameArea"></div></div>
+</div>
+<script>
+document.querySelectorAll('.category-btn').forEach(button=>button.addEventListener('click',()=>{
+  const filter=button.dataset.filter;
+  document.querySelectorAll('.category-btn').forEach(item=>item.classList.toggle('active',item===button));
+  document.querySelectorAll('#gameGrid .game-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter;});
+}));
+const modal=document.getElementById('modal'),area=document.getElementById('gameArea'),title=document.getElementById('gameTitle');let cleanup=null;
+function closeGame(){if(cleanup)cleanup();cleanup=null;modal.classList.remove('show');area.innerHTML=''}
+function openGame(which){closeGame();modal.classList.add('show');({snake:snake,memory:memory,ttt:ttt,reaction:reaction,breakout:breakout,math:math})[which]()}
+function setTitle(t){title.textContent=t}
+function snake(){setTitle('YILAN');area.innerHTML='<div class="status" id="sScore">Skor: 0</div><canvas id="snakeCanvas" width="360" height="360"></canvas><p>Yön tuşları veya WASD ile hareket et. Telefonda aşağıdaki tuşları kullan.</p><div><button onclick="snakeDir(0,-1)">▲</button><br><button onclick="snakeDir(-1,0)">◀</button><button onclick="snakeDir(0,1)">▼</button><button onclick="snakeDir(1,0)">▶</button></div><button onclick="snakeStart()">YENİDEN BAŞLAT</button>';
+let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d'),snakeBody=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],food={x:13,y:8},dir={x:1,y:0},next={x:1,y:0},score=0,alive=true,timer;
+window.snakeDir=(x,y)=>{if(x!==-dir.x||y!==-dir.y)next={x,y}};
+function draw(){ctx.fillStyle='#080e1c';ctx.fillRect(0,0,360,360);ctx.strokeStyle='#172541';for(let i=0;i<=18;i++){ctx.beginPath();ctx.moveTo(i*20,0);ctx.lineTo(i*20,360);ctx.moveTo(0,i*20);ctx.lineTo(360,i*20);ctx.stroke()}ctx.fillStyle='#ff5b8a';ctx.fillRect(food.x*20+3,food.y*20+3,14,14);snakeBody.forEach((p,i)=>{ctx.fillStyle=i?'#1aaec8':'#35e7ff';ctx.fillRect(p.x*20+2,p.y*20+2,16,16)})}
+function step(){if(!alive)return;dir=next;let h={x:snakeBody[0].x+dir.x,y:snakeBody[0].y+dir.y};if(h.x<0||h.y<0||h.x>=18||h.y>=18||snakeBody.some(p=>p.x===h.x&&p.y===h.y)){alive=false;clearInterval(timer);document.getElementById('sScore').textContent='Oyun bitti! Skor: '+score;return}snakeBody.unshift(h);if(h.x===food.x&&h.y===food.y){score++;document.getElementById('sScore').textContent='Skor: '+score;food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*18)}}else snakeBody.pop();draw()}
+window.snakeStart=()=>{clearInterval(timer);snakeBody=[{x:8,y:8},{x:7,y:8},{x:6,y:8}];food={x:13,y:8};dir={x:1,y:0};next={x:1,y:0};score=0;alive=true;document.getElementById('sScore').textContent='Skor: 0';draw();timer=setInterval(step,125)};let key=e=>{let k=e.key.toLowerCase();if(['arrowup','w'].includes(k))snakeDir(0,-1);if(['arrowdown','s'].includes(k))snakeDir(0,1);if(['arrowleft','a'].includes(k))snakeDir(-1,0);if(['arrowright','d'].includes(k))snakeDir(1,0)};window.addEventListener('keydown',key);cleanup=()=>{clearInterval(timer);window.removeEventListener('keydown',key);delete window.snakeDir;delete window.snakeStart};snakeStart()}
+function memory(){setTitle('HAFIZA');let icons=['🚗','🎮','⚽','🚀','🎧','⭐','🐉','🏆'],deck=[...icons,...icons].sort(()=>Math.random()-.5),open=[],matched=0,lock=false,moves=0;area.innerHTML='<div class="status" id="memStatus">Hamle: 0 · Eşleşme: 0/8</div><div class="board memory-board" id="memBoard"></div><button onclick="openGame(\\'memory\\')">YENİ OYUN</button>';let board=document.getElementById('memBoard');deck.forEach((v,i)=>{let b=document.createElement('button');b.className='memory-tile';b.textContent='?';b.onclick=()=>{if(lock||b.dataset.done||open.includes(i))return;b.textContent=v;open.push(i);if(open.length===2){moves++;lock=true;let [a,z]=open;if(deck[a]===deck[z]){[a,z].forEach(n=>board.children[n].dataset.done='1');matched++;open=[];lock=false}else setTimeout(()=>{[a,z].forEach(n=>board.children[n].textContent='?');open=[];lock=false},700);document.getElementById('memStatus').textContent=`Hamle: ${moves} · Eşleşme: ${matched}/8`;if(matched===8)document.getElementById('memStatus').textContent=`Tebrikler! ${moves} hamlede bitirdin.`}};board.appendChild(b)})}
+function ttt(){setTitle('XOX');let cells=Array(9).fill(''),over=false;area.innerHTML='<div class="status" id="tttStatus">Sen: X · Bilgisayar: O</div><div class="board ttt-board" id="tttBoard"></div><button onclick="openGame(\\'ttt\\')">YENİ OYUN</button>';let board=document.getElementById('tttBoard');function win(p){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(a=>a.every(i=>cells[i]===p))}function status(){if(win('X')){over=true;return 'Kazandın! 🎉'}if(win('O')){over=true;return 'Bilgisayar kazandı!'}if(cells.every(Boolean)){over=true;return 'Berabere!'}return ''}function render(){board.innerHTML='';cells.forEach((v,i)=>{let b=document.createElement('button');b.className='ttt-cell';b.textContent=v;b.onclick=()=>{if(over||v)return;cells[i]='X';let s=status();if(!s){let empty=cells.map((x,j)=>x?null:j).filter(x=>x!==null);if(empty.length)cells[empty[Math.floor(Math.random()*empty.length)]]='O';s=status()}document.getElementById('tttStatus').textContent=s||'Sıra sende!';render()};board.appendChild(b)})}render()}
+function reaction(){setTitle('REFLEKS TESTİ');area.innerHTML='<div class="status" id="reactStatus">Başlamak için düğmeye bas.</div><button id="reactBtn" style="width:min(100%,360px);height:170px;font-size:22px">BAŞLAT</button>';let btn=document.getElementById('reactBtn'),st=document.getElementById('reactStatus'),phase='idle',start=0,timer;btn.onclick=()=>{if(phase==='idle'||phase==='done'){phase='wait';btn.textContent='BEKLE...';btn.style.background='#6b2846';st.textContent='Yeşil olmasını bekle...';timer=setTimeout(()=>{phase='go';start=performance.now();btn.textContent='ŞİMDİ DOKUN!';btn.style.background='#17633f'},1000+Math.random()*3000)}else if(phase==='wait'){clearTimeout(timer);phase='done';st.textContent='Erken bastın! Tekrar dene.';btn.textContent='TEKRAR'}else if(phase==='go'){let ms=Math.round(performance.now()-start);phase='done';st.textContent='Tepki süren: '+ms+' ms';btn.textContent='TEKRAR';btn.style.background='#172541'}};cleanup=()=>clearTimeout(timer)}
+function breakout(){setTitle('BRICK BREAKER');area.innerHTML='<div class="status" id="brScore">Skor: 0</div><canvas id="brCanvas" width="440" height="330"></canvas><p>Fareyle veya parmağınla paleti sağa sola hareket ettir.</p><button onclick="openGame(\\'breakout\\')">YENİDEN BAŞLAT</button>';let c=document.getElementById('brCanvas'),ctx=c.getContext('2d'),x=220,y=260,dx=3,dy=-3,p=180,score=0,bricks=[];for(let r=0;r<4;r++)for(let col=0;col<8;col++)bricks.push({x:12+col*52,y:25+r*25,on:true});function move(e){let rect=c.getBoundingClientRect(),client=e.touches?e.touches[0].clientX:e.clientX;p=(client-rect.left)*c.width/rect.width-45}c.addEventListener('mousemove',move);c.addEventListener('touchmove',e=>{move(e);e.preventDefault()},{passive:false});let raf;function frame(){ctx.fillStyle='#080e1c';ctx.fillRect(0,0,440,330);bricks.forEach(b=>{if(b.on){ctx.fillStyle='#'+['35e7ff','a879ff','ff7ca8','66d9a8'][Math.floor((b.y-25)/25)];ctx.fillRect(b.x,b.y,45,15)}});ctx.fillStyle='#f5f7ff';ctx.fillRect(p,300,90,9);ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle='#35e7ff';ctx.fill();ctx.fill();x+=dx;y+=dy;if(x<7||x>433)dx*=-1;if(y<7)dy*=-1;if(y>293&&y<310&&x>p&&x<p+90)dy=-Math.abs(dy);bricks.forEach(b=>{if(b.on&&x>b.x&&x<b.x+45&&y>b.y&&y<b.y+15){b.on=false;dy*=-1;score++;document.getElementById('brScore').textContent='Skor: '+score}});if(y>337){cancelAnimationFrame(raf);ctx.fillStyle='white';ctx.font='24px sans-serif';ctx.fillText('Oyun bitti!',160,170);return}if(score===32){cancelAnimationFrame(raf);ctx.fillStyle='white';ctx.font='24px sans-serif';ctx.fillText('Kazandın!',165,170);return}raf=requestAnimationFrame(frame)}frame();cleanup=()=>{cancelAnimationFrame(raf);c.removeEventListener('mousemove',move)}}
+function math(){setTitle('MATEMATİK');let a,b,op,answer,score=0,time=30,timer;area.innerHTML='<div class="status" id="mathStatus">Süre: 30 · Skor: 0</div><div id="question" style="font:700 38px Orbitron;margin:25px"></div><input id="mathAnswer" type="number" placeholder="?"><br><button id="mathSend">CEVAPLA</button><p id="mathMessage">30 saniyede kaç doğru yapabilirsin?</p>';let q=document.getElementById('question'),inp=document.getElementById('mathAnswer'),st=document.getElementById('mathStatus'),msg=document.getElementById('mathMessage');function next(){a=Math.floor(Math.random()*12)+1;b=Math.floor(Math.random()*12)+1;op=['+','−','×'][Math.floor(Math.random()*3)];answer=op==='+'?a+b:op==='−'?a-b:a*b;q.textContent=`${a} ${op} ${b} = ?`;inp.value='';inp.focus()}document.getElementById('mathSend').onclick=()=>{if(time<=0)return;if(Number(inp.value)===answer){score++;msg.textContent='Doğru!';}else msg.textContent='Olmadı, doğru cevap: '+answer;st.textContent=`Süre: ${time} · Skor: ${score}`;next()};inp.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('mathSend').click()});next();timer=setInterval(()=>{time--;st.textContent=`Süre: ${time} · Skor: ${score}`;if(time<=0){clearInterval(timer);q.textContent='SÜRE BİTTİ';msg.textContent='Final skorun: '+score;document.getElementById('mathSend').disabled=true}},1000);cleanup=()=>clearInterval(timer)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+</script>
+</body>
+</html>
