@@ -1,0 +1,32 @@
+{
+  "name": "İnşaat Kralı — Holding Simülasyonu",
+  "short_name": "İnşaatKralı",
+  "description": "2D Şirket, İnşaat ve Holding Yönetim Simülasyonu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050E1A",
+  "theme_color": "#050E1A",
+  "lang": "en",
+  "scope": "./",
+  "id": "./",
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
